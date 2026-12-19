@@ -1,7 +1,7 @@
-flask>=3.0
-gunicorn>=22.0
-# >>> After running train_and_save.py, REPLACE the next four lines with the exact versions it prints <<<
-tensorflow-cpu
-scikit-learn
+streamlit
+tensorflow-cpu==2.22.0
+keras==3.16.0
+scikit-learn==1.10.0
+joblib==1.6.0
 numpy
-joblib
+pandas
