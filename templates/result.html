@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Result: {{ prediction }}{% endblock %}
+{% block mode %}result{% endblock %}
+{% block probs %}{{ probs_all | tojson }}{% endblock %}
+{% block pred %}{{ pred_index }}{% endblock %}
+{% block content %}
+<section class="panel" data-tilt>
+  <p class="kicker">The network predicts</p>
+  <p class="answer">{{ prediction }}</p>
+  <p class="lead">Confidence: <strong>{{ confidence }}%</strong>. The glowing neuron on the right is this answer.</p>
+
+  <h2>Most likely activities</h2>
+  <ul class="bars">
+    {% for t in top %}
+    <li class="{{ 'top' if loop.first }}">
+      <span class="bar-label">{{ t.label }}</span>
+      <span class="bar-track"><span class="bar-fill" style="width: {{ t.prob }}%"></span></span>
+      <span class="bar-val">{{ t.prob }}%</span>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <h2>What you entered</h2>
+  <dl class="inputs">
+    {% for label, val in inputs %}<div><dt>{{ label }}</dt><dd>{{ val }}</dd></div>{% endfor %}
+  </dl>
+
+  <a class="btn" href="{{ url_for('predict') }}">Predict another</a>
+</section>
+{% endblock %}

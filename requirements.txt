@@ -1,0 +1,7 @@
+flask>=3.0
+gunicorn>=22.0
+# >>> After running train_and_save.py, REPLACE the next four lines with the exact versions it prints <<<
+tensorflow-cpu
+scikit-learn
+numpy
+joblib

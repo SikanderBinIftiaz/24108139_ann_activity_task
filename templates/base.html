@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Activity Predictor{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-mode="{% block mode %}idle{% endblock %}"
+      data-layers='{{ layer_sizes | tojson }}'
+      data-probs='{% block probs %}[]{% endblock %}'
+      data-pred="{% block pred %}-1{% endblock %}">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="brand-mark" aria-hidden="true"></span>Activity Predictor
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Home</a>
+      <a href="{{ url_for('predict') }}" {% if request.endpoint == 'predict' %}aria-current="page"{% endif %}>Predict</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">AI Lab Task 5: Flask web app serving a Keras neural network</footer>
+
+  <script src="{{ url_for('static', filename='vendor/three.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='scene.js') }}"></script>
+  <script src="{{ url_for('static', filename='ui.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

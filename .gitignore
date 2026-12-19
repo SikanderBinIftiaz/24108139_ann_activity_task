@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.env
+*.log
+# keep the raw dataset out of the repo; cite its source in README instead
+data/*.csv

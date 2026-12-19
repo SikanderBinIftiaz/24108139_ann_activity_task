@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel" data-tilt>
+  <h1>Which activity is this?</h1>
+  <p class="lead">Enter the timing of one recorded activity. A neural network trained on annotated
+     activity data tells you what the person was most likely doing.</p>
+
+  <h2>Activities it recognizes</h2>
+  <ul class="chips">{% for c in classes %}<li>{{ c }}</li>{% endfor %}</ul>
+
+  <p class="note">The 3D model on the right is the real network:
+     {{ layer_sizes[0] }} inputs, {{ layer_sizes[1:-1] | join(' and ') }} hidden neurons, {{ layer_sizes[-1] }} outputs.
+     {% if accuracy is not none %}It scored {{ (accuracy * 100) | round(1) }}% on test data it never saw during training.{% endif %}</p>
+
+  <a class="btn" href="{{ url_for('predict') }}">Predict an activity</a>
+</section>
+{% endblock %}
